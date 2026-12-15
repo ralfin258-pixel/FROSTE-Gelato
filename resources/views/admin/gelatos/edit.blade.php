@@ -194,7 +194,7 @@
                         <label class="form-label fw-semibold">Current Image</label>
                         <div class="mb-3">
                             <img
-                                src="{{ asset('storage/' . $gelato->gambar) }}"
+                                src="{{ route('gelato.image', basename($gelato->gambar)) }}"
                                 alt="{{ $gelato->nama_gelato }}"
                                 class="current-image"
                             >

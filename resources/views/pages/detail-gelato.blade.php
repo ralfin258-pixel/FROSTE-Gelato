@@ -188,7 +188,7 @@
 
         <div class="detail-image">
             <img
-                src="{{ asset('storage/' . $gelato->gambar) }}"
+                src="{{ route('gelato.image', basename($gelato->gambar)) }}"
                 alt="{{ $gelato->nama_gelato }}"
             >
         </div>

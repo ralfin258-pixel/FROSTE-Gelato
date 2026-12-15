@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\GelatoController;
 use App\Http\Controllers\Admin\GelatoPdfController;
@@ -13,6 +14,15 @@ Route::get('/gelato', [PublicController::class, 'gelato'])
     ->name('gelato');
 Route::get('/gelato/{id}', [PublicController::class, 'detail'])
     ->name('gelato.detail');
+Route::get('/gelato-image/{filename}', function ($filename) {
+    $path = 'gelatos/' . basename($filename);
+
+    abort_unless(Storage::disk('public')->exists($path), 404);
+
+    return response()->file(
+    Storage::disk('public')->path($path)
+);
+})->name('gelato.image');
 Route::get('/about', [PublicController::class, 'tentang'])
     ->name('about');
 Route::get('/contact', [PublicController::class, 'kontak'])
@@ -47,4 +57,5 @@ Route::middleware('auth')->group(function () {
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
+
 });
